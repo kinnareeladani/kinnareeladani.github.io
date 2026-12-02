@@ -1905,8 +1905,7 @@
                     <h2>Let’s build something meaningful</h2>
                     <p class="lead">Have an AI or backend project in mind? I’d be happy to connect.</p>
                     <div class="bt">
-                        <a class="btn p" href="https://mail.google.com/mail/?view=cm&fs=1&to=ladanikinnaree21@gmail.com" target="_blank"
-                            rel="noopener noreferrer">
+                        <a class="btn p" id="mailBtn" href="mailto:ladanikinnaree21@gmail.com?subject=Hello%20Kinnaree">
                             ladanikinnaree21@gmail.com
                         </a>
                         <a class="btn" href="https://www.linkedin.com/in/kinnaree-ladani-a13357261/" target="_blank" rel="noopener">LinkedIn</a>
@@ -2092,6 +2091,29 @@
                 else { var was = !pd.hidden; pd.hidden = true; mn.hidden = false; document.title = T0; if (was) { var t = h.length > 1 && $(h.slice(1)); t ? t.scrollIntoView() : scrollTo({ top: 0, behavior: "instant" }) } }
             }
             addEventListener("hashchange", route); route();
+
+            var btn = document.getElementById("mailBtn");
+            if (!btn) return;
+
+            btn.addEventListener("click", function () {
+                var opened = false;
+
+                function markOpened() { opened = true; }
+                window.addEventListener("blur", markOpened, { once: true });
+                document.addEventListener("visibilitychange", function () {
+                    if (document.hidden) markOpened();
+                }, { once: true });
+
+                // If no mail app took over after 1.5s, open Gmail in the browser
+                setTimeout(function () {
+                    if (!opened) {
+                        window.open(
+                            "https://mail.google.com/mail/?view=cm&fs=1&to=ladanikinnaree21@gmail.com",
+                            "_blank", "noopener"
+                        );
+                    }
+                }, 1500);
+            });
         })();
     </script>
 </body>
