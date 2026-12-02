@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Kinnaree Ladani | Senior Python Developer & GenAI Engineer</title>
+    <link rel="canonical" href="https://kinnareeladani.github.io/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description"
+        content="Kinnaree Ladani, Senior Software Engineer in Ahmedabad, building scalable Python backends, RAG pipelines and AI agents with FastAPI, Django, LangChain and LangGraph.">
+    <meta name="author" content="Kinnaree Ladani">
+    <meta name="theme-color" content="#10131a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kinnaree Ladani | Senior Python Developer & GenAI Engineer">
+    <meta property="og:description" content="Scalable Python backends, RAG pipelines and AI agents.">
+    <meta property="og:image" content="https://kinnareeladani.github.io/og-image.png">
+    <meta name="twitter:card" content="summary">    
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kinnaree Ladani","jobTitle":"Senior Software Engineer (AI/ML)","worksFor":{"@type":"Organization","name":"Webline Solutions Pvt. Ltd."},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressCountry":"IN"},"email":"ladanikinnaree21@gmail.com","sameAs":["https://www.linkedin.com/in/kinnaree-ladani-a13357261/"],"alumniOf":"Gujarat Technological University"}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #10131a;
+            --sf: #171c26;
+            --sf2: #1d2330;
+            --ln: #2a3142;
+            --tx: #eceff6;
+            --mu: #9aa4ba;
+            --ac: #8ea2ff;
+            --mi: #5fe3c0;
+            color-scheme: dark;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px))
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 400 16px/1.65 Inter, system-ui, sans-serif;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 30
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Bricolage Grotesque', Inter, sans-serif;
+            margin: 0;
+            line-height: 1.1;
+            letter-spacing: -.02em
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--mi);
+            outline-offset: 3px
+        }
+
+        #bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px
+        }
+
+        .skip:focus {
+            left: 12px;
+            top: 12px;
+            background: var(--ac);
+            color: #0b0e14;
+            padding: 8px 14px;
+            border-radius: 8px;
+            z-index: 99
+        }
+
+        .w {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 max(24px, env(safe-area-inset-left)) 0 max(24px, env(safe-area-inset-right))
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 20;
+            background: rgba(16, 19, 26, .85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--ln)
+        }
+
+        nav .w {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 68px
+        }
+
+        .logo {
+            font: 800 20px 'Bricolage Grotesque', sans-serif;
+            margin-right: auto
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2px;
+            list-style: none;
+            margin: 0 10px 0 0;
+            padding: 0;
+            font-size: 14px
+        }
+
+        nav li a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--mu);
+            transition: color .2s, background .2s
+        }
+
+        nav li a:hover {
+            color: var(--tx);
+            background: var(--sf2)
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--ln);
+            font-weight: 500;
+            font-size: 15px;
+            text-align: center;
+            transition: border-color .2s, transform .2s, background .2s
+        }
+
+        .btn:hover {
+            border-color: var(--ac);
+            transform: translateY(-2px)
+        }
+
+        .btn.p {
+            background: var(--ac);
+            color: #0b0e14;
+            border-color: var(--ac);
+            font-weight: 600
+        }
+
+        .btn.p:hover {
+            background: #a5b4ff
+        }
+
+        .sm {
+            padding: 9px 18px;
+            font-size: 14px
+        }
+
+        .mb {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--ln);
+            border-radius: 10px;
+            background: var(--sf);
+            cursor: pointer;
+            position: relative;
+            padding: 0
+        }
+
+        .mb span,
+        .mb span::before,
+        .mb span::after {
+            position: absolute;
+            height: 2px;
+            background: var(--tx);
+            border-radius: 2px;
+            transition: .25s;
+            left: 12px;
+            right: 12px
+        }
+
+        .mb span {
+            top: 20px
+        }
+
+        .mb span::before,
+        .mb span::after {
+            content: "";
+            left: 0;
+            right: 0
+        }
+
+        .mb span::before {
+            top: -6px
+        }
+
+        .mb span::after {
+            top: 6px
+        }
+
+        nav.open .mb span {
+            background: transparent
+        }
+
+        nav.open .mb span::before {
+            top: 0;
+            transform: rotate(45deg)
+        }
+
+        nav.open .mb span::after {
+            top: 0;
+            transform: rotate(-45deg)
+        }
+
+        section {
+            padding: 88px 0
+        }
+
+        h2 {
+            font-size: clamp(30px, 4.6vw, 46px);
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .lead {
+            color: var(--mu);
+            max-width: 60ch;
+            margin: 0 0 40px
+        }
+
+        .hero {
+            padding: 80px 0 72px
+        }
+
+        .hg {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 48px;
+            align-items: center
+        }
+
+        .hg>* {
+            min-width: 0
+        }
+
+        .st {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--mu);
+            margin-bottom: 22px;
+            line-height: 1.4
+        }
+
+        .st i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--mi);
+            flex: none;
+            box-shadow: 0 0 0 0 rgba(95, 227, 192, .6);
+            animation: pu 2.4s infinite
+        }
+
+        @keyframes pu {
+            70% {
+                box-shadow: 0 0 0 9px rgba(95, 227, 192, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(95, 227, 192, 0)
+            }
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 84px);
+            font-weight: 800;
+            overflow-wrap: break-word
+        }
+
+        .rl {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--ac);
+            margin: 18px 0 0;
+            font-weight: 500
+        }
+
+        .sub {
+            color: var(--mu);
+            max-width: 52ch;
+            font-size: 17px;
+            margin: 16px 0 30px
+        }
+
+        .bt {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .tr {
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px -40px #000
+        }
+
+        .tr .hd {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--ln);
+            font: 12px 'JetBrains Mono', monospace;
+            color: var(--mu)
+        }
+
+        .tr .hd button {
+            margin-left: auto;
+            background: none;
+            border: 1px solid var(--ln);
+            color: var(--mu);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        .tr .hd button:hover {
+            color: var(--tx);
+            border-color: var(--ac)
+        }
+
+        .tb {
+            padding: 20px;
+            font: clamp(12px, 3vw, 13.5px)/1.8 'JetBrains Mono', monospace;
+            min-height: 290px
+        }
+
+        .q {
+            color: var(--tx);
+            margin-bottom: 10px
+        }
+
+        .q::before {
+            content: "> ";
+            color: var(--mi)
+        }
+
+        .sp {
+            display: flex;
+            gap: 10px;
+            color: var(--mu);
+            opacity: 0;
+            transform: translateY(6px);
+            transition: .4s
+        }
+
+        .sp.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .sp b {
+            color: var(--mi);
+            font-weight: 500;
+            flex: none
+        }
+
+        .an {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--sf2);
+            border-left: 3px solid var(--ac);
+            color: var(--tx);
+            font: 400 14px/1.6 Inter, sans-serif;
+            opacity: 0;
+            transition: opacity .5s
+        }
+
+        .an.on {
+            opacity: 1
+        }
+
+        .an small {
+            display: block;
+            margin-top: 6px;
+            color: var(--mu);
+            font-size: 12px
+        }
+
+        .note {
+            padding: 0 20px 16px;
+            font-size: 12px;
+            color: var(--mu)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            background: var(--sf)
+        }
+
+        .stats div {
+            padding: 26px;
+            text-align: center
+        }
+
+        .stats div+div {
+            border-left: 1px solid var(--ln)
+        }
+
+        .stats strong {
+            display: block;
+            font: 800 clamp(30px, 5vw, 46px)/1.1 'Bricolage Grotesque', sans-serif
+        }
+
+        .stats span {
+            color: var(--mu);
+            font-size: 14px
+        }
+
+        .ab {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            margin-top: 64px
+        }
+
+        .ab p {
+            color: var(--mu);
+            margin: 0 0 16px
+        }
+
+        .ab h2 {
+            grid-column: 1/-1;
+            margin: 0
+        }
+
+        .fx {
+            display: grid;
+            gap: 12px;
+            align-content: start
+        }
+
+        .fx div {
+            padding: 16px 18px;
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            background: var(--sf)
+        }
+
+        .fx strong {
+            display: block;
+            font-family: 'Bricolage Grotesque', sans-serif
+        }
+
+        .fx span {
+            color: var(--mu);
+            font-size: 14px
+        }
+
+        .sg {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: 20px
+        }
+
+        .sk {
+            padding: 24px;
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            background: var(--sf)
+        }
+
+        .sk h3 {
+            font-size: 18px;
+            margin-bottom: 14px
+        }
+
+        .ch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .ch span {
+            font-size: 13px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--sf2);
+            border: 1px solid var(--ln);
+            color: #d3d9ea
+        }
+
+        .ai {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 0;
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .ai div {
+            padding: 28px;
+            background: var(--sf);
+            border-right: 1px solid var(--ln);
+            border-bottom: 1px solid var(--ln);
+            margin: 0 -1px -1px 0
+        }
+
+        .ai h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: var(--mi)
+        }
+
+        .ai p {
+            margin: 0;
+            color: var(--mu);
+            font-size: 15px
+        }
+
+        .tl {
+            position: relative;
+            display: grid;
+            gap: 22px;
+            padding-left: 34px
+        }
+
+        .tl::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--ln)
+        }
+
+        .jb {
+            position: relative;
+            padding: 26px;
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            background: var(--sf)
+        }
+
+        .jb::before {
+            content: "";
+            position: absolute;
+            left: -34px;
+            top: 32px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--ac)
+        }
+
+        .jb:first-child::before {
+            border-color: var(--mi)
+        }
+
+        .jb .tp {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 16px;
+            align-items: baseline
+        }
+
+        .jb h3 {
+            font-size: 20px
+        }
+
+        .jb time {
+            font-size: 13px;
+            color: var(--mi)
+        }
+
+        .jb .co {
+            color: var(--mu);
+            font-size: 14px;
+            margin: 4px 0 12px
+        }
+
+        .jb ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--mu)
+        }
+
+        .jb li {
+            margin-bottom: 5px
+        }
+
+        .jb li::marker {
+            color: var(--ac)
+        }
+
+        .pg {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px
+        }
+
+        .pc {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            background: var(--sf);
+            overflow: hidden;
+            transition: border-color .25s, transform .25s
+        }
+
+        .pc:hover {
+            border-color: var(--ac);
+            transform: translateY(-4px)
+        }
+
+        .pc.big {
+            grid-column: 1/-1;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr
+        }
+
+        .vz {
+            min-height: 170px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 0;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--v)
+        }
+
+        .vz i {
+            font: 500 12px 'JetBrains Mono', monospace;
+            font-style: normal;
+            padding: 7px 11px;
+            border-radius: 8px;
+            background: rgba(9, 12, 18, .72);
+            color: #fff;
+            position: relative;
+            margin-right: 22px
+        }
+
+        .vz i:last-child {
+            margin-right: 0
+        }
+
+        .vz i:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            width: 22px;
+            height: 2px;
+            background: rgba(255, 255, 255, .55)
+        }
+
+        .v1 {
+            --v: linear-gradient(135deg, #3d4bd6, #7a45d6)
+        }
+
+        .v2 {
+            --v: linear-gradient(135deg, #0e9c8b, #2f6fd1)
+        }
+
+        .v3 {
+            --v: linear-gradient(135deg, #c8449f, #6a52d9)
+        }
+
+        .v4 {
+            --v: linear-gradient(135deg, #d98a0b, #d1432f)
+        }
+
+        .v5 {
+            --v: linear-gradient(135deg, #2f7fb8, #3a4fc2)
+        }
+
+        .vz {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 200px;
+            padding: 42px 18px 18px
+        }
+
+        .vz svg {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .35))
+        }
+
+        .vz em {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            font: 500 11px 'JetBrains Mono', monospace;
+            font-style: normal;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(9, 12, 18, .7);
+            color: #fff
+        }
+
+        .au {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .au::before,
+        .au::after {
+            content: "";
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .15;
+            animation: dr 26s ease-in-out infinite alternate
+        }
+
+        .au::before {
+            background: #5b6cff;
+            top: -22vmax;
+            right: -16vmax
+        }
+
+        .au::after {
+            background: #14b8a6;
+            bottom: -26vmax;
+            left: -20vmax;
+            animation-delay: -9s
+        }
+
+        @keyframes dr {
+            to {
+                transform: translate(8vmax, 6vmax) scale(1.12)
+            }
+        }
+
+        .sl {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: radial-gradient(440px circle at var(--sx, 50%) var(--sy, 30%), rgba(142, 162, 255, .1), transparent 70%)
+        }
+
+        .pb {
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .pb h3 {
+            font-size: 22px;
+            margin-bottom: 8px
+        }
+
+        .pb p {
+            color: var(--mu);
+            font-size: 15px;
+            margin: 0 0 14px
+        }
+
+        .pb ul {
+            margin: 0 0 18px;
+            padding-left: 18px;
+            color: #c5cce0;
+            font-size: 14px;
+            flex: 1
+        }
+
+        .pb li {
+            margin-bottom: 3px
+        }
+
+        .pb li::marker {
+            color: var(--mi)
+        }
+
+        .ed {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px
+        }
+
+        .ed>div {
+            padding: 30px;
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            background: var(--sf)
+        }
+
+        .ed h3 {
+            font-size: 21px;
+            margin-bottom: 8px
+        }
+
+        .mu {
+            color: var(--mu);
+            font-size: 14px
+        }
+
+        .cg {
+            font: 800 52px/1.1 'Bricolage Grotesque', sans-serif;
+            margin-top: 16px;
+            color: var(--mi)
+        }
+
+        .cg small {
+            font: 500 15px Inter, sans-serif;
+            color: var(--mu)
+        }
+
+        .ct {
+            text-align: center;
+            padding: 64px 24px;
+            border: 1px solid var(--ln);
+            border-radius: 20px;
+            background: var(--sf)
+        }
+
+        .ct .lead {
+            margin: 0 auto 28px
+        }
+
+        .ct .bt {
+            justify-content: center
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mu);
+            font-size: 14px;
+            padding: 28px 0 40px;
+            border-top: 1px solid var(--ln)
+        }
+
+        .sg {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr))
+        }
+
+        .pc {
+            position: relative
+        }
+
+        .pc h3 a::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1
+        }
+
+        .pc:has(h3 a:focus-visible) {
+            outline: 2px solid var(--mi);
+            outline-offset: 3px
+        }
+
+        .more {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ac);
+            transition: color .2s
+        }
+
+        .pc:hover .more {
+            color: var(--mi)
+        }
+
+        .vz.hi {
+            padding: 0;
+            min-height: 0
+        }
+
+        .vz.hi img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover
+        }
+
+        .pc.big .vz.hi {
+            min-height: 240px
+        }
+
+        .pc.big .vz.hi img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            aspect-ratio: auto
+        }
+
+        .pdv {
+            padding: 40px 0 88px
+        }
+
+        .bc {
+            font: 13px 'JetBrains Mono', monospace;
+            color: var(--mu);
+            margin-bottom: 26px
+        }
+
+        .bc a:hover {
+            color: var(--tx)
+        }
+
+        .bc span {
+            color: var(--tx)
+        }
+
+        .pdv h2 {
+            font-size: clamp(32px, 5.5vw, 60px);
+            max-width: 20ch;
+            margin-bottom: 30px
+        }
+
+        .pi {
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 40px
+        }
+
+        .pi .vz {
+            min-height: 320px;
+            padding: 56px 24px 28px
+        }
+
+        .pi .vz svg {
+            max-width: 560px
+        }
+
+        .pi .vz.hi {
+            padding: 0;
+            min-height: 0
+        }
+
+        .pdg {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px
+        }
+
+        .pdg h3 {
+            font-size: 20px;
+            margin: 0 0 12px
+        }
+
+        .pdg p {
+            color: var(--mu);
+            margin: 0 0 28px
+        }
+
+        .pdg ul {
+            color: #c5cce0;
+            padding-left: 18px;
+            margin: 0
+        }
+
+        .pdg li {
+            margin-bottom: 6px
+        }
+
+        .pdg li::marker {
+            color: var(--mi)
+        }
+
+        .pdg {
+            grid-template-columns: 1.6fr 1fr;
+            gap: 48px;
+            align-items: start
+        }
+
+        .ob {
+            color: var(--ac);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .pdg .ol {
+            font-size: clamp(18px, 2.4vw, 22px);
+            line-height: 1.6;
+            color: var(--tx);
+            margin: 0 0 40px
+        }
+
+        .pdg h3 {
+            font-size: 22px;
+            margin: 0 0 14px
+        }
+
+        .pdg #pa {
+            margin-bottom: 36px
+        }
+
+        .pdg #pa p {
+            margin: 0 0 16px
+        }
+
+        .side {
+            display: grid;
+            gap: 18px;
+            position: sticky;
+            top: 96px
+        }
+
+        .sc {
+            padding: 22px;
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            background: var(--sf)
+        }
+
+        .sc h4 {
+            font: 600 15px Inter, sans-serif;
+            color: var(--ac);
+            margin: 0 0 12px
+        }
+
+        .sc dl {
+            margin: 0
+        }
+
+        .sc dt {
+            color: var(--mu);
+            font-size: 13px;
+            margin-top: 12px
+        }
+
+        .sc dt:first-child {
+            margin-top: 0
+        }
+
+        .sc dd {
+            margin: 2px 0 0
+        }
+
+        .back {
+            color: var(--mu);
+            font-size: 15px;
+            padding: 4px 0
+        }
+
+        .back:hover {
+            color: var(--tx)
+        }
+
+        .side .btn {
+            display: block
+        }
+
+        .ft {
+            border-top: 1px solid var(--ln);
+            padding: 56px 0 28px;
+            text-align: left;
+            font-size: 15px;
+            color: var(--mu)
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 44px 90px
+        }
+
+        .fl {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .fl b {
+            display: block;
+            font: 800 22px 'Bricolage Grotesque', sans-serif;
+            color: var(--tx);
+            line-height: 1.1
+        }
+
+        .fl small {
+            color: var(--mu);
+            font-size: 13px
+        }
+
+        .ft p {
+            max-width: 46ch;
+            margin: 18px 0 14px
+        }
+
+        .so {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px
+        }
+
+        .so a {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            background: var(--sf);
+            color: var(--mu);
+            transition: color .2s, border-color .2s
+        }
+
+        .so a:hover {
+            color: var(--tx);
+            border-color: var(--ac)
+        }
+
+        .so svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .fc h4 {
+            font: 600 13px Inter, sans-serif;
+            color: var(--mu);
+            margin: 0 0 12px
+        }
+
+        .fc a {
+            display: block;
+            padding: 5px 0;
+            color: #b8c3e6;
+            transition: color .2s
+        }
+
+        .fc a:hover {
+            color: var(--tx)
+        }
+
+        .fbt {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--ln);
+            text-align: center;
+            font-size: 14px
+        }
+
+        .ft {
+            padding-bottom: 0;
+            overflow: hidden
+        }
+
+        .ftop {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 22px;
+            padding-bottom: 36px;
+            margin-bottom: 44px;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .ftop .st {
+            margin: 0;
+            font: 600 18px Inter, sans-serif;
+            color: var(--tx)
+        }
+
+        .ftop .ch span {
+            font-size: 14px;
+            padding: 7px 15px;
+            color: var(--tx)
+        }
+
+        .ftop .btn {
+            margin-left: auto
+        }
+
+        .mail {
+            display: inline-block;
+            font: 800 clamp(22px, 4.4vw, 48px)/1.15 'Bricolage Grotesque', sans-serif;
+            color: var(--tx);
+            overflow-wrap: anywhere;
+            padding-bottom: 6px;
+            background: linear-gradient(var(--mi), var(--mi)) 0 100%/0 2px no-repeat;
+            transition: background-size .45s, color .2s
+        }
+
+        .mail:hover {
+            background-size: 100% 2px;
+            color: var(--mi)
+        }
+
+        .wm {
+            font: 800 clamp(40px, 10.4vw, 160px)/.9 'Bricolage Grotesque', sans-serif;
+            letter-spacing: -.03em;
+            text-align: center;
+            white-space: nowrap;
+            padding: 34px 0 0;
+            background: linear-gradient(180deg, rgba(142, 162, 255, .65), rgba(95, 227, 192, .18) 72%, transparent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            user-select: none
+        }
+
+        @media(max-width:860px) {
+            .side {
+                position: static
+            }
+
+            .pdg {
+                grid-template-columns: 1fr
+            }
+
+            .fg {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .fg>div:first-child {
+                grid-column: 1/-1
+            }
+        }
+
+        @media(max-width:1020px) {
+            .hg {
+                grid-template-columns: 1fr;
+                gap: 40px
+            }
+        }
+
+        @media(max-width:860px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                margin: 0;
+                padding: 10px 24px 18px;
+                background: var(--bg);
+                border-bottom: 1px solid var(--ln)
+            }
+
+            nav.open ul {
+                display: flex
+            }
+
+            nav li a {
+                padding: 14px 12px;
+                font-size: 16px
+            }
+
+            .mb {
+                display: block
+            }
+
+            .ab,
+            .ed {
+                grid-template-columns: 1fr
+            }
+
+            .pg {
+                grid-template-columns: 1fr
+            }
+
+            .pc.big {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 64px 0
+            }
+
+            .hero {
+                padding: 44px 0 56px
+            }
+        }
+
+        @media(max-width:600px) {
+            .stats {
+                grid-template-columns: 1fr
+            }
+
+            .stats div+div {
+                border-left: 0;
+                border-top: 1px solid var(--ln)
+            }
+
+            .btn {
+                max-width: 100%
+            }
+
+            .bt .btn {
+                width: 100%
+            }
+
+            .sm {
+                width: auto !important
+            }
+
+            .jb {
+                padding: 20px
+            }
+
+            .tl {
+                padding-left: 26px
+            }
+
+            .jb::before {
+                left: -26px;
+                top: 26px
+            }
+
+            .ct {
+                padding: 44px 18px
+            }
+
+            nav .hire {
+                display: none
+            }
+
+            .mb {
+                margin-left: auto
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="au" aria-hidden="true"></div>
+    <div class="sl" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav id="nv">
+        <div class="w"><a class="logo" href="#home">Kinnaree Ladani</a>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mb" id="mb" type="button" aria-label="Toggle menu"
+                aria-expanded="false"><span></span></button>
+        </div>
+    </nav>
+
+    <main id="main">
+        <section class="hero" id="home">
+            <div class="w hg">
+                <div>
+                    <div class="st"><i></i>Open to new opportunities · Ahmedabad, India</div>
+                    <h1>Hi, I’m Kinnaree Ladani.</h1>
+                    <p class="rl" id="role" aria-live="off">Senior Python Developer</p>
+                    <p class="sub">I build scalable Python backends, real-time systems and AI products with FastAPI,
+                        Django, LangChain, LangGraph and RAG pipelines.</p>
+                    <div class="bt"><a class="btn p" href="#projects">View my projects</a><a class="btn"
+                            href="#contact">Let’s work together</a></div>
+                    <div class="bt" style="margin-top:12px"><a class="btn sm"
+                            href="https://github.com/kinnareeladani?tab=repositories" target="_blank"
+                            rel="noopener">GitHub</a><a class="btn sm"
+                            href="https://www.linkedin.com/in/kinnaree-ladani-a13357261/" target="_blank"
+                            rel="noopener">LinkedIn</a></div>
+                </div>
+                <div class="tr" role="img"
+                    aria-label="Illustrated trace of a RAG pipeline answering a question from a PDF">
+                    <div class="hd">rag_pipeline.py<button type="button" id="rp">Replay</button></div>
+                    <div class="tb">
+                        <div class="q" id="q"></div>
+                        <div class="sp"><b>1</b>embed question</div>
+                        <div class="sp"><b>2</b>search pgvector, top chunks</div>
+                        <div class="sp"><b>3</b>rank and ground the prompt</div>
+                        <div class="sp"><b>4</b>generate with OpenAI / Gemini</div>
+                        <div class="an" id="an">The spec is listed on page 14, in the table of beam sizes.<small>Answer
+                                grounded in retrieved document chunks</small></div>
+                    </div>
+                    <div class="note">Illustration of the RAG flow I build, not live output.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" style="padding-top:24px">
+            <div class="w">
+                <div class="stats">
+                    <div><strong>5 yrs</strong><span>Backend development</span></div>
+                    <div><strong>4 yrs</strong><span>AI / ML and GenAI</span></div>
+                    <div><strong>10,000+</strong><span>Users served by my applications</span></div>
+                </div>
+                <div class="ab">
+                    <h2>About me</h2>
+                    <div>
+                        <p>I’m a Senior Python Developer with five years of experience building scalable backend
+                            systems, RESTful APIs and microservices using FastAPI, Django, DRF and Flask.</p>
+                        <p>For the past four years I’ve also worked in AI/ML and generative AI: LLM integration, RAG
+                            pipelines, AI agents, embeddings, vector databases and semantic search with LangChain and
+                            LangGraph.</p>
+                        <p>Today I’m a Senior Software Engineer (AI/ML) at Webline Solutions. I build FastAPI services,
+                            real-time WebSocket features and RAG pipelines for document Q&A, and design n8n workflows
+                            that connect APIs, webhooks and LLMs.</p>
+                        <p>I started in June 2022 as a junior engineer working with Python and Django. Since then I’ve
+                            secured APIs with JWT and role-based access, moved heavy work to Celery and Redis, tuned
+                            multi-tenant PostgreSQL schemas, and shipped applications for 10,000+ users.</p>
+                        <p>I enjoy turning messy business processes into reliable, automated, intelligent workflows. I’m
+                            open to full-time roles and project work in backend, generative AI and agentic AI.</p>
+                        <div class="bt" style="margin-top:22px"><a class="btn p sm" href="#contact">Let’s work
+                                together</a><a class="btn sm" href="#projects">View my projects</a></div>
+                    </div>
+                    <div class="fx">
+                        <div><strong>Backend</strong><span>APIs, microservices, real-time systems</span></div>
+                        <div><strong>Generative and agentic AI</strong><span>RAG, agents, LLM integration</span></div>
+                        <div><strong>Automation and cloud</strong><span>n8n, Docker, AWS, CI/CD</span></div>
+                        <div><strong>Education</strong><span>B.E. in Information Technology, GTU · 9.56 CGPA</span>
+                        </div>
+                        <div><strong>Recognition</strong><span>Rising Star Award, Employee of the Quarter at iFour
+                                Technolab</span></div>
+                        <div><strong>Based in</strong><span>Ahmedabad, India</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="w">
+                <h2>Technical skills</h2>
+                <p class="lead">The tools I use across professional work and projects.</p>
+                <div class="sg">
+                    <div class="sk">
+                        <h3>Languages</h3>
+                        <div class="ch">
+                            <span>Python</span><span>SQL</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <h3>Frameworks & Libraries</h3>
+                        <div class="ch"><span>Django</span><span>Django REST
+                                Framework</span><span>FastAPI</span><span>Flask</span><span>React.js</span><span>LangChain</span><span>LangGraph</span><span>Bootstrap</span><span>Pydantic</span>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <h3>Cloud & DevOps</h3>
+                        <div class="ch"><span>AWS
+                                EC2</span><span>S3</span><span>Lambda</span><span>CloudWatch</span><span>Docker</span><span>CI/CD</span><span>Nginx</span><span>Linux</span><span>Git</span><span>GitHub</span><span>GitLab</span>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <h3>Generative AI & LLMs</h3>
+                        <div class="ch">
+                            <span>OpenAI</span><span>Gemini</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>AI
+                                Agents</span><span>Multi-agent</span><span>Prompt
+                                Engineering</span><span>Embeddings</span><span>Semantic Search</span></div>
+                    </div>
+                    <div class="sk">
+                        <h3>Databases</h3>
+                        <div class="ch">
+                            <span>PostgreSQL</span><span>pgvector</span><span>MySQL</span><span>MongoDB</span><span>Redis</span>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <h3>Data Science & ML</h3>
+                        <div class="ch"><span>Pandas</span><span>NumPy</span><span>NLP</span><span>OCR</span></div>
+                    </div>
+                    <div class="sk">
+                        <h3>Other Tools</h3>
+                        <div class="ch">
+                            <span>Celery</span><span>WebSockets</span><span>n8n</span><span>Webhooks</span><span>REST
+                                APIs</span><span>JWT</span><span>RBAC</span><span>Scrapy</span><span>Selenium</span><span>API
+                                Integrations</span><span>Workflow Automation</span><span>Payment Gateways</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai">
+            <div class="w">
+                <h2>AI and generative AI expertise</h2>
+                <p class="lead">Four years of turning LLMs into dependable product features.</p>
+                <div class="ai">
+                    <div>
+                        <h3>RAG pipelines</h3>
+                        <p>Document ingestion, embeddings, pgvector retrieval and grounded LLM answers, including PDFs
+                            with tables and diagrams.</p>
+                    </div>
+                    <div>
+                        <h3>AI agents</h3>
+                        <p>Agentic workflows with LangGraph, where LLMs plan steps and call tools to complete a task.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>LLM integration</h3>
+                        <p>OpenAI and Gemini behind FastAPI services, with prompt engineering, semantic search and
+                            caching.</p>
+                    </div>
+                    <div>
+                        <h3>Workflow automation</h3>
+                        <p>n8n workflows that connect APIs, webhooks, LLMs and third-party services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="w">
+                <h2>Professional experience</h2>
+                <p class="lead">From junior engineer to senior AI/ML engineer in four years.</p>
+                <div class="tl">
+                    <div class="jb">
+                        <div class="tp">
+                            <h3>Senior Software Engineer (AI/ML)</h3><time>Jun 2026 to present</time>
+                        </div>
+                        <div class="co">Webline Solutions Pvt. Ltd., Ahmedabad</div>
+                        <ul>
+                            <li>Build backend services and REST APIs with Python and FastAPI.</li>
+                            <li>Develop real-time WebSocket features and connect React.js frontends.</li>
+                            <li>Implement RAG pipelines with LangChain, OpenAI/Gemini and pgvector for document Q&A.
+                            </li>
+                            <li>Design n8n workflows linking APIs, webhooks, LLMs and third-party services.</li>
+                        </ul>
+                    </div>
+                    <div class="jb">
+                        <div class="tp">
+                            <h3>Software Engineer</h3><time>Apr 2024 to Jun 2026</time>
+                        </div>
+                        <div class="co">iFour Technolab Pvt. Ltd., Ahmedabad</div>
+                        <ul>
+                            <li>Built Django, DRF and FastAPI applications serving 10,000+ users.</li>
+                            <li>Designed JWT-secured REST APIs with role-based access control.</li>
+                            <li>Implemented async processing with Celery and Redis; tuned multi-tenant PostgreSQL
+                                schemas.</li>
+                            <li>Delivered RAG solutions with LangChain, embeddings and pgvector.</li>
+                        </ul>
+                    </div>
+                    <div class="jb">
+                        <div class="tp">
+                            <h3>Associate Software Engineer</h3><time>Dec 2022 to Apr 2024</time>
+                        </div>
+                        <div class="co">Inexture Solutions LLP, Ahmedabad</div>
+                        <ul>
+                            <li>Developed REST APIs with Django, DRF, Flask and FastAPI.</li>
+                            <li>Built Scrapy and Selenium data extraction pipelines.</li>
+                        </ul>
+                    </div>
+                    <div class="jb">
+                        <div class="tp">
+                            <h3>Junior Software Engineer</h3><time>Jun 2022 to Nov 2022</time>
+                        </div>
+                        <div class="co">Inexture Solutions LLP, Ahmedabad</div>
+                        <ul>
+                            <li>Built backend features and RESTful APIs with Python and Django in an Agile team.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="w">
+                <h2>Featured projects</h2>
+                <p class="lead">AI, real-time and data-driven platforms from my recent work.</p>
+                <div class="pg">
+                    <article class="pc big">
+                        <div class="vz v1" aria-hidden="true"><em>GenAI / RAG</em><svg viewBox="0 0 320 204">
+                                <rect width="320" height="204" rx="12" fill="#0c1018" />
+                                <circle cx="16" cy="14" r="3.5" fill="#ff5f57" />
+                                <circle cx="28" cy="14" r="3.5" fill="#febc2e" />
+                                <circle cx="40" cy="14" r="3.5" fill="#28c840" />
+                                <rect x="60" y="8" width="200" height="12" rx="6" fill="#1d2330" />
+                                <g transform="translate(0,22)">
+                                    <rect x="14" y="14" width="124" height="152" rx="8" fill="#f4f6fb" />
+                                    <rect x="26" y="28" width="60" height="7" rx="3" fill="#2b3350" />
+                                    <rect x="26" y="44" width="100" height="4" rx="2" fill="#b9c0d6" />
+                                    <rect x="26" y="53" width="92" height="4" rx="2" fill="#b9c0d6" />
+                                    <rect x="24" y="62" width="104" height="9" rx="2" fill="#ffe27a" />
+                                    <rect x="26" y="65" width="88" height="4" rx="2" fill="#6b5a10" />
+                                    <rect x="26" y="80" width="100" height="36" rx="3" fill="none" stroke="#9aa3c0" />
+                                    <path d="M26 92h100M26 104h100M62 80v36M94 80v36" stroke="#9aa3c0" />
+                                    <circle cx="50" cy="143" r="12" fill="none" stroke="#7a86ff" stroke-width="3" />
+                                    <rect x="72" y="134" width="48" height="18" rx="3" fill="#dfe4f5" />
+                                    <rect x="152" y="14" width="154" height="152" rx="8" fill="rgba(9,12,18,.78)" />
+                                    <rect x="190" y="28" width="108" height="26" rx="8" fill="#8ea2ff" />
+                                    <rect x="198" y="37" width="92" height="4" rx="2" fill="#0b0e14" />
+                                    <rect x="198" y="45" width="60" height="4" rx="2" fill="#0b0e14" />
+                                    <rect x="160" y="64" width="124" height="46" rx="8" fill="#232a3d" />
+                                    <rect x="168" y="74" width="106" height="4" rx="2" fill="#c9d0e6" />
+                                    <rect x="168" y="83" width="90" height="4" rx="2" fill="#c9d0e6" />
+                                    <rect x="168" y="92" width="48" height="4" rx="2" fill="#c9d0e6" />
+                                    <rect x="160" y="118" width="40" height="16" rx="8" fill="#5fe3c0" /><text x="180"
+                                        y="129" font-size="9" text-anchor="middle" fill="#06231c"
+                                        font-family="monospace">source</text>
+                                    <rect x="160" y="142" width="138" height="16" rx="8" fill="none" stroke="#4a5370" />
+                                </g>
+                            </svg></div>
+                        <div class="pb">
+                            <h3>AI-Powered Document Intelligence (RAG)</h3>
+                            <p>Question answering over PDFs that contain text, tables and diagrams.</p>
+                            <ul>
+                                <li>LangChain RAG pipeline with pgvector retrieval</li>
+                                <li>OCR for scanned and image content</li>
+                                <li>Text, Image or Text + Image response modes</li>
+                            </ul>
+                            <div class="ch">
+                                <span>Python</span><span>FastAPI</span><span>LangChain</span><span>PostgreSQL</span><span>pgvector</span><span>OpenAI
+                                    / Gemini</span></div>
+                        </div>
+                    </article>
+                    <article class="pc">
+                        <div class="vz v2" aria-hidden="true"><em>Agentic AI</em><svg viewBox="0 0 320 204">
+                                <rect width="320" height="204" rx="12" fill="#0c1018" />
+                                <circle cx="16" cy="14" r="3.5" fill="#ff5f57" />
+                                <circle cx="28" cy="14" r="3.5" fill="#febc2e" />
+                                <circle cx="40" cy="14" r="3.5" fill="#28c840" />
+                                <rect x="60" y="8" width="200" height="12" rx="6" fill="#1d2330" />
+                                <g transform="translate(0,22)">
+                                    <g stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none">
+                                        <path d="M160 90L70 40M160 90L250 40M160 90L70 140M160 90L250 140" />
+                                        <path d="M70 40L28 78M250 40L292 78M70 140L38 168M250 140L292 168"
+                                            stroke-dasharray="4 4" />
+                                    </g>
+                                    <circle cx="160" cy="90" r="28" fill="#fff" /><text x="160" y="94"
+                                        text-anchor="middle" font-size="10" font-family="monospace" fill="#0b4a45"
+                                        font-weight="600">LangGraph</text>
+                                    <g fill="rgba(9,12,18,.8)">
+                                        <rect x="40" y="26" width="60" height="28" rx="8" />
+                                        <rect x="220" y="26" width="60" height="28" rx="8" />
+                                        <rect x="40" y="126" width="60" height="28" rx="8" />
+                                        <rect x="220" y="126" width="60" height="28" rx="8" />
+                                    </g>
+                                    <g font-size="10" font-family="monospace" fill="#fff" text-anchor="middle"><text
+                                            x="70" y="44">agent</text><text x="250" y="44">agent</text><text x="70"
+                                            y="144">agent</text><text x="250" y="144">agent</text></g>
+                                    <g fill="#5fe3c0">
+                                        <circle cx="28" cy="78" r="7" />
+                                        <circle cx="292" cy="78" r="7" />
+                                        <circle cx="38" cy="168" r="7" />
+                                        <circle cx="292" cy="168" r="7" />
+                                    </g>
+                                </g>
+                            </svg></div>
+                        <div class="pb">
+                            <h3>Multi-Agent AI Application</h3>
+                            <p>Several AI agents work together on a task and call tools to get it done.</p>
+                            <ul>
+                                <li>Agent workflows orchestrated with LangGraph</li>
+                                <li>Tool calling from LLM-driven agents</li>
+                                <li>Served through FastAPI endpoints</li>
+                            </ul>
+                            <div class="ch">
+                                <span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LLMs</span><span>AI
+                                    Agents</span></div>
+                        </div>
+                    </article>
+                    <article class="pc">
+                        <div class="vz v3" aria-hidden="true"><em>Real-time / Full stack</em><svg viewBox="0 0 320 204">
+                                <rect width="320" height="204" rx="12" fill="#0c1018" />
+                                <circle cx="16" cy="14" r="3.5" fill="#ff5f57" />
+                                <circle cx="28" cy="14" r="3.5" fill="#febc2e" />
+                                <circle cx="40" cy="14" r="3.5" fill="#28c840" />
+                                <rect x="60" y="8" width="200" height="12" rx="6" fill="#1d2330" />
+                                <g transform="translate(0,22)">
+                                    <rect x="30" y="10" width="260" height="160" rx="14" fill="#eaf0fa" />
+                                    <rect x="125" y="72" width="70" height="38" rx="6" fill="#cfe3d2" />
+                                    <g stroke="#fff" stroke-width="10">
+                                        <path d="M30 60H290M30 120H290M110 10V170M210 10V170" />
+                                    </g>
+                                    <path d="M70 120H110V60H210V34" stroke="#6a52d9" stroke-width="5" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle cx="70" cy="120" r="8" fill="#fff" stroke="#6a52d9" stroke-width="4" />
+                                    <path d="M210 14a10 10 0 0 1 10 10c0 8-10 18-10 18s-10-10-10-18a10 10 0 0 1 10-10z"
+                                        fill="#c8449f" />
+                                    <circle cx="210" cy="24" r="3.5" fill="#fff" />
+                                    <rect x="98" y="52" width="24" height="12" rx="4" fill="#111827" />
+                                    <rect x="50" y="140" width="220" height="26" rx="13" fill="#10131a" />
+                                    <circle cx="68" cy="153" r="6" fill="#5fe3c0" />
+                                    <rect x="82" y="148" width="90" height="5" rx="2" fill="#c9d0e6" />
+                                    <rect x="82" y="157" width="60" height="4" rx="2" fill="#6b7592" />
+                                    <rect x="214" y="146" width="46" height="14" rx="7" fill="#8ea2ff" />
+                                </g>
+                            </svg></div>
+                        <div class="pb">
+                            <h3>Ride Booking Platform</h3>
+                            <p>Ride, driver and trip APIs with live tracking and an admin panel.</p>
+                            <ul>
+                                <li>WebSocket live location and trip status</li>
+                                <li>Notch Pay payments</li>
+                                <li>React admin panel, English and French</li>
+                                <li>Docker CI/CD</li>
+                            </ul>
+                            <div class="ch">
+                                <span>Python</span><span>FastAPI</span><span>React.js</span><span>PostgreSQL</span><span>WebSockets</span><span>Docker</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="pc">
+                        <div class="vz v4" aria-hidden="true"><em>AI / Automation</em><svg viewBox="0 0 320 204">
+                                <rect width="320" height="204" rx="12" fill="#0c1018" />
+                                <circle cx="16" cy="14" r="3.5" fill="#ff5f57" />
+                                <circle cx="28" cy="14" r="3.5" fill="#febc2e" />
+                                <circle cx="40" cy="14" r="3.5" fill="#28c840" />
+                                <rect x="60" y="8" width="200" height="12" rx="6" fill="#1d2330" />
+                                <g transform="translate(0,22)">
+                                    <rect x="14" y="14" width="140" height="152" rx="10" fill="rgba(9,12,18,.78)" />
+                                    <rect x="24" y="26" width="86" height="22" rx="8" fill="#232a3d" />
+                                    <rect x="32" y="34" width="70" height="4" rx="2" fill="#c9d0e6" />
+                                    <rect x="32" y="41" width="40" height="3" rx="2" fill="#c9d0e6" />
+                                    <rect x="56" y="58" width="88" height="22" rx="8" fill="#ffb454" />
+                                    <rect x="64" y="66" width="70" height="4" rx="2" fill="#2a1a00" />
+                                    <rect x="64" y="73" width="36" height="3" rx="2" fill="#2a1a00" />
+                                    <rect x="24" y="90" width="76" height="22" rx="8" fill="#232a3d" />
+                                    <rect x="32" y="98" width="58" height="4" rx="2" fill="#c9d0e6" />
+                                    <g fill="none" stroke="#8ea2ff">
+                                        <rect x="24" y="126" width="38" height="18" rx="9" />
+                                        <rect x="68" y="126" width="38" height="18" rx="9" />
+                                        <rect x="112" y="126" width="32" height="18" rx="9" />
+                                    </g>
+                                    <g fill="#fff">
+                                        <rect x="170" y="14" width="136" height="70" rx="10" />
+                                        <rect x="170" y="94" width="136" height="70" rx="10" />
+                                    </g>
+                                    <g>
+                                        <rect x="180" y="24" width="42" height="42" rx="6" fill="#ffd9a0" />
+                                        <rect x="180" y="104" width="42" height="42" rx="6" fill="#c9d4ff" />
+                                    </g>
+                                    <g fill="#2b3350">
+                                        <rect x="232" y="28" width="64" height="5" rx="2" />
+                                        <rect x="232" y="108" width="64" height="5" rx="2" />
+                                    </g>
+                                    <g fill="#b9c0d6">
+                                        <rect x="232" y="40" width="44" height="4" rx="2" />
+                                        <rect x="232" y="120" width="44" height="4" rx="2" />
+                                    </g>
+                                    <g fill="#ffb454">
+                                        <circle cx="236" cy="58" r="3.5" />
+                                        <circle cx="247" cy="58" r="3.5" />
+                                        <circle cx="258" cy="58" r="3.5" />
+                                        <circle cx="269" cy="58" r="3.5" />
+                                        <circle cx="236" cy="138" r="3.5" />
+                                        <circle cx="247" cy="138" r="3.5" />
+                                        <circle cx="258" cy="138" r="3.5" />
+                                    </g>
+                                </g>
+                            </svg></div>
+                        <div class="pb">
+                            <h3>AI-Powered Product Recommendation System</h3>
+                            <p>Recommends Amazon products by gathering preferences through conversation.</p>
+                            <ul>
+                                <li>Dynamic questionnaires and voting workflows</li>
+                                <li>LLM response generation with caching</li>
+                                <li>Mailchimp and n8n automation</li>
+                            </ul>
+                            <div class="ch">
+                                <span>Python</span><span>FastAPI</span><span>OpenAI</span><span>PostgreSQL</span><span>n8n</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="pc">
+                        <div class="vz v5" aria-hidden="true"><em>Data / Analytics</em><svg viewBox="0 0 320 204">
+                                <rect width="320" height="204" rx="12" fill="#0c1018" />
+                                <circle cx="16" cy="14" r="3.5" fill="#ff5f57" />
+                                <circle cx="28" cy="14" r="3.5" fill="#febc2e" />
+                                <circle cx="40" cy="14" r="3.5" fill="#28c840" />
+                                <rect x="60" y="8" width="200" height="12" rx="6" fill="#1d2330" />
+                                <g transform="translate(0,22)">
+                                    <rect x="14" y="14" width="292" height="152" rx="10" fill="rgba(9,12,18,.78)" />
+                                    <rect x="28" y="28" width="64" height="6" rx="3" fill="#fff" opacity=".85" />
+                                    <g fill="#5fe3c0">
+                                        <rect x="30" y="100" width="16" height="50" rx="3" />
+                                        <rect x="54" y="80" width="16" height="70" rx="3" />
+                                        <rect x="78" y="92" width="16" height="58" rx="3" />
+                                        <rect x="102" y="60" width="16" height="90" rx="3" />
+                                        <rect x="126" y="72" width="16" height="78" rx="3" />
+                                    </g>
+                                    <path d="M38 70L62 56L86 64L110 40L134 48" stroke="#ffb454" stroke-width="3"
+                                        fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M164 30V150" stroke="#2a3142" />
+                                    <g fill="#8ea2ff">
+                                        <circle cx="182" cy="44" r="9" />
+                                        <circle cx="182" cy="78" r="9" />
+                                        <circle cx="182" cy="112" r="9" />
+                                        <circle cx="182" cy="146" r="9" opacity=".6" />
+                                    </g>
+                                    <g fill="#c9d0e6">
+                                        <rect x="200" y="39" width="64" height="6" rx="3" />
+                                        <rect x="200" y="73" width="52" height="6" rx="3" />
+                                        <rect x="200" y="107" width="58" height="6" rx="3" />
+                                        <rect x="200" y="141" width="44" height="6" rx="3" />
+                                    </g>
+                                    <g fill="#6b7592">
+                                        <rect x="200" y="49" width="38" height="4" rx="2" />
+                                        <rect x="200" y="83" width="30" height="4" rx="2" />
+                                        <rect x="200" y="117" width="34" height="4" rx="2" />
+                                    </g>
+                                    <g fill="#5fe3c0">
+                                        <rect x="272" y="38" width="22" height="12" rx="6" />
+                                        <rect x="272" y="72" width="22" height="12" rx="6" />
+                                        <rect x="272" y="106" width="22" height="12" rx="6" />
+                                    </g>
+                                </g>
+                            </svg></div>
+                        <div class="pb">
+                            <h3>Sports Analytics Platform</h3>
+                            <p>Analytics for US football agencies, built on third-party sports data.</p>
+                            <ul>
+                                <li>Sports.io and ESPN integrations</li>
+                                <li>Scraping and Celery scheduled workflows</li>
+                                <li>Structured player performance insights</li>
+                            </ul>
+                            <div class="ch">
+                                <span>Python</span><span>Django</span><span>Celery</span><span>Redis</span><span>PostgreSQL</span><span>API
+                                    integrations</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="w">
+                <h2>Education</h2>
+                <div class="ed" style="margin-top:32px">
+                    <div>
+                        <h3>B.E. in Information Technology</h3>
+                        <div class="mu">Gujarat Technological University, Ahmedabad<br>Apr 2018 to Mar 2022</div>
+                        <div class="cg">9.56 <small>CGPA</small></div>
+                    </div>
+                    <div>
+                        <h3>Rising Star Award</h3>
+                        <p class="mu" style="margin:8px 0 0">Employee of the Quarter at iFour Technolab Pvt. Ltd.,
+                            recognised for outstanding performance, dedication and contributions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="w">
+                <div class="ct">
+                    <h2>Let’s build something meaningful</h2>
+                    <p class="lead">Have an AI or backend project in mind? I’d be happy to connect.</p>
+                    <div class="bt">
+                        <a class="btn p" href="https://mail.google.com/mail/?view=cm&fs=1&to=ladanikinnaree21@gmail.com" target="_blank"
+                            rel="noopener noreferrer">
+                            ladanikinnaree21@gmail.com
+                        </a>
+                        <a class="btn" href="https://www.linkedin.com/in/kinnaree-ladani-a13357261/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="btn" href="https://github.com/kinnareeladani?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="pd" class="pdv" hidden>
+        <div class="w">
+            <div class="bc"><a href="#home">Home</a> / <a href="#projects">Projects</a> / <span id="pt"></span></div>
+            <h2 id="ph"></h2>
+            <div class="pi" id="pi"></div>
+            <div class="pdg">
+                <div>
+                    <div class="ob">Objective</div>
+                    <p class="ol" id="po"></p>
+                    <h3>About the project</h3>
+                    <div id="pa"></div>
+                    <h3>Key features</h3>
+                    <ul id="pf"></ul>
+                </div>
+                <aside class="side">
+                    <div class="sc">
+                        <h4>Technologies</h4>
+                        <div class="ch" id="ps"></div>
+                    </div>
+                    <div class="sc">
+                        <h4>Project info</h4>
+                        <dl>
+                            <dt>Domain</dt>
+                            <dd id="pdm"></dd>
+                            <dt>Focus</dt>
+                            <dd id="pfo"></dd>
+                        </dl>
+                    </div><a class="back" href="#projects">← Back to all projects</a><a class="btn p"
+                        href="#contact">Let’s work together</a>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <footer class="ft">
+        <div class="w">
+            <div class="ftop">
+                <div class="st"><i></i>Available for new opportunities</div>
+                <div class="ch"><span>Full-time</span><span>Part-time</span><span>Freelance</span></div><a
+                    class="btn p sm" href="#contact">Let’s work together</a>
+            </div>
+            <div class="fg">
+                <div><a class="fl" href="#home"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
+                            <rect width="40" height="40" rx="10" fill="#8ea2ff" />
+                            <path d="M13 10v20M13 21l11-11M16.5 18l9 12" stroke="#0b0e14" stroke-width="3.2" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg><span><b>Kinnaree Ladani</b><small>Senior Software Engineer (AI/ML)</small></span></a>
+                    <p>Senior Python developer and GenAI engineer building scalable backends, RAG pipelines and AI
+                        agents from Ahmedabad, India.</p>
+                    <div class="ch">
+                        <span>Python</span><span>FastAPI</span><span>LangChain</span><span>LangGraph</span><span>pgvector</span>
+                    </div>
+                    <div class="so"><a href="https://github.com/kinnareeladani?tab=repositories" target="_blank"
+                            rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                            </svg></a><a href="https://www.linkedin.com/in/kinnaree-ladani-a13357261/" target="_blank"
+                            rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
+                            </svg></a><a href="mailto:ladanikinnaree21@gmail.com" aria-label="Email"><svg
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6" />
+                            </svg></a></div>
+                </div>
+                <div class="fc">
+                    <h4>Pages</h4><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a
+                        href="#contact">Contact</a>
+                </div>
+                <div class="fc">
+                    <h4>Connect</h4><a href="https://github.com/kinnareeladani?tab=repositories" target="_blank"
+                        rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kinnaree-ladani-a13357261/"
+                        target="_blank" rel="noopener">LinkedIn</a><a href="mailto:ladanikinnaree21@gmail.com">Email</a>
+                </div>
+            </div>
+            <div class="fbt">© <span id="yr">2026</span> Kinnaree Ladani. Designed and built in Ahmedabad.</div>
+        </div>
+        <div class="wm" aria-hidden="true">Kinnaree Ladani</div>
+    </footer>
+
+    <script>
+        (function () {
+            var nv = document.getElementById("nv"), mb = document.getElementById("mb");
+            mb.addEventListener("click", function () { mb.setAttribute("aria-expanded", nv.classList.toggle("open")) });
+            nv.querySelectorAll("ul a").forEach(function (a) { a.addEventListener("click", function () { nv.classList.remove("open"); mb.setAttribute("aria-expanded", "false") }) });
+            document.getElementById("yr").textContent = new Date().getFullYear();
+            var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var roles = ["Senior Python Developer", "GenAI & RAG Engineer", "FastAPI & Django Specialist", "AI Agent Builder"], r = document.getElementById("role");
+            if (!still) { var ri = 0; setInterval(function () { ri = (ri + 1) % roles.length; r.textContent = roles[ri] }, 2600) }
+            var q = document.getElementById("q"), qt = "What’s the beam spec on page 14?", steps = document.querySelectorAll(".sp"), an = document.getElementById("an"), tm = [];
+            function show() { q.textContent = qt; steps.forEach(function (s) { s.classList.add("on") }); an.classList.add("on") }
+            function run() {
+                tm.forEach(clearTimeout); tm = []; q.textContent = ""; steps.forEach(function (s) { s.classList.remove("on") }); an.classList.remove("on");
+                if (still) { show(); return }
+                for (var i = 0; i <= qt.length; i++)(function (i) { tm.push(setTimeout(function () { q.textContent = qt.slice(0, i) }, i * 35)) })(i);
+                var b = qt.length * 35 + 300; steps.forEach(function (s, k) { tm.push(setTimeout(function () { s.classList.add("on") }, b + k * 650)) });
+                tm.push(setTimeout(function () { an.classList.add("on") }, b + steps.length * 650 + 200))
+            }
+            document.getElementById("rp").addEventListener("click", run); run();
+            /* background: drifting "embeddings"; the 5 nearest to the cursor light up like a kNN search */
+            var cv = document.getElementById("bg"), cx = cv.getContext("2d"), W, H, P = [], m = { x: 0, y: 0, t: -9e9 };
+            function sz() {
+                var d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+                var n = Math.round(Math.min(120, W * H / 13000)); P = []; for (var i = 0; i < n; i++)P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 })
+            }
+            var LN = [.2, .48, .76, .92];
+            function wires(t) {
+                LN.forEach(function (b, i) {
+                    var y0 = b * H, a = H * .05, k = .004 + i * .0008, ph = i * 1.7;
+                    cx.strokeStyle = "rgba(142,162,255,.07)"; cx.lineWidth = 1; cx.beginPath();
+                    for (var x = 0; x <= W; x += 24) { var y = y0 + Math.sin(x * k + ph) * a; x ? cx.lineTo(x, y) : cx.moveTo(x, y) } cx.stroke();
+                    for (var j = 0; j < 2; j++) {
+                        var u = (t * .00005 * (1 + i * .3) + j * .5 + i * .2) % 1, px = u * W;
+                        for (var s = 0; s < 4; s++) { var x2 = px - s * 9, y2 = y0 + Math.sin(x2 * k + ph) * a; cx.fillStyle = "rgba(95,227,192," + (.7 - s * .17) + ")"; cx.beginPath(); cx.arc(x2, y2, 2.3 - s * .4, 0, 6.3); cx.fill() }
+                    }
+                })
+            }
+            function fr(t) {
+                cx.clearRect(0, 0, W, H); wires(t); var qx, qy;
+                if (t - m.t < 3000) { qx = m.x; qy = m.y } else { qx = W / 2 + Math.cos(t / 4200) * W * .32; qy = H / 2 + Math.sin(t / 5600) * H * .28 }
+                P.forEach(function (p) { if (!still) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1 } p.d = (p.x - qx) * (p.x - qx) + (p.y - qy) * (p.y - qy) });
+                var nn = P.slice().sort(function (a, b) { return a.d - b.d }).slice(0, 5);
+                cx.fillStyle = "rgba(142,162,255,.38)"; P.forEach(function (p) { cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 6.3); cx.fill() });
+                nn.forEach(function (p, i) { cx.strokeStyle = "rgba(95,227,192," + (.5 - i * .07) + ")"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(qx, qy); cx.lineTo(p.x, p.y); cx.stroke(); cx.fillStyle = "#5fe3c0"; cx.beginPath(); cx.arc(p.x, p.y, 3, 0, 6.3); cx.fill() });
+                cx.strokeStyle = "rgba(95,227,192,.7)"; cx.beginPath(); cx.arc(qx, qy, 7, 0, 6.3); cx.stroke();
+                if (!still) requestAnimationFrame(fr)
+            }
+            addEventListener("pointermove", function (e) { m.x = e.clientX; m.y = e.clientY; m.t = performance.now(); var rs = document.documentElement.style; rs.setProperty("--sx", e.clientX + "px"); rs.setProperty("--sy", e.clientY + "px") }, { passive: true });
+            addEventListener("resize", function () { sz(); if (still) fr(0) }); sz(); requestAnimationFrame(fr);
+            /* projects: whole card links to a detail view; real images load from images/<slug>.png if present */
+            var S = ["rag", "multi-agent", "ride-booking", "recommendation", "sports-analytics"], mn = document.getElementById("main"), pd = document.getElementById("pd"), cards = document.querySelectorAll(".pc"), T0 = document.title;
+            cards.forEach(function (c, i) {
+                var h = c.querySelector("h3"), t = h.textContent; h.innerHTML = '<a href="#p-' + S[i] + '"></a>'; h.firstChild.textContent = t;
+                var mo = document.createElement("span"); mo.className = "more"; mo.textContent = "View details"; c.querySelector(".pb").appendChild(mo);
+                (function tr(j) { var ex = [".jpg", ".png", ".webp"]; if (j >= ex.length) return; var im = new Image(); im.alt = t + " project preview"; im.onload = function () { var v = c.querySelector(".vz"); v.classList.add("hi"); v.querySelector("svg").replaceWith(im) }; im.onerror = function () { tr(j + 1) }; im.src = "images/" + S[i] + ex[j] })(0)
+            });
+            function $(i) { return document.getElementById(i) }
+            var D = [
+                {
+                    o: "Let people ask questions about large PDFs and get answers grounded in the document’s own text, tables and diagrams.", d: "Generative AI / RAG", r: "Backend and GenAI",
+                    a: ["A document question-answering system built on a RAG pipeline. PDFs are split into searchable chunks, embedded and stored in PostgreSQL with pgvector, so the most relevant passages can be retrieved for every question.", "The backend uses FastAPI and LangChain and calls OpenAI or Gemini to write answers from the retrieved context rather than from the model’s memory. OCR makes scanned pages and images searchable too.", "Users choose how answers come back: Text, Image or Text + Image, which suits documents where the answer is a diagram or a table. A React.js interface sits on top and files are stored on AWS S3."],
+                    f: ["Handles PDFs that contain text, tables and diagrams", "Embeddings stored and searched in PostgreSQL with pgvector", "Answers generated by OpenAI or Gemini from retrieved context", "Text, Image or Text + Image response modes", "OCR for scanned and image-based pages", "File storage on AWS S3 and a React.js interface"]
+                },
+                {
+                    o: "Split complex tasks into steps handled by specialised AI agents that coordinate with each other and use tools to finish the job.", d: "Agentic AI", r: "Backend and agentic AI",
+                    a: ["A multi-agent application where several LLM-powered agents collaborate on a task instead of one prompt doing everything. The workflow is modelled as a graph with LangGraph, which controls how work and state pass between agents.", "Agents can call tools to fetch data or take actions. The application exposes this through FastAPI endpoints, so other services or a frontend can use it.", "The focus is predictable agent behaviour: defined steps, controlled hand-offs between agents and reliable tool calling."],
+                    f: ["Agent workflow modelled as a graph with LangGraph", "Tool calling from LLM-driven agents", "Specialised agents that hand work to each other", "FastAPI endpoints that expose the application"]
+                },
+                {
+                    o: "Run a ride booking service end to end: rides, drivers, trips, live tracking and payments.", d: "Real-time / Full stack", r: "Backend, real-time and full stack",
+                    a: ["A ride booking platform with APIs for rides, drivers and trips, built with Python, FastAPI and PostgreSQL.", "WebSockets stream live location and trip status so riders and drivers see updates as they happen. Payments run through Notch Pay.", "A React.js admin panel lets operators manage the platform, and the app supports English and French. Docker and CI/CD handle packaging and deployment."],
+                    f: ["APIs for rides, drivers and trips", "WebSocket live location and trip status", "Notch Pay payment integration", "React.js admin panel", "English and French support", "Docker packaging with CI/CD"]
+                },
+                {
+                    o: "Help shoppers find Amazon products by chatting about what they want instead of filtering endless listings.", d: "AI / Automation", r: "Backend, GenAI and automation",
+                    a: ["A conversational recommendation system that gathers a shopper’s preferences through dynamic questionnaires and uses them to recommend Amazon products.", "FastAPI services call OpenAI to generate responses, with caching to keep repeated requests fast, and PostgreSQL stores users, answers and results. Voting workflows let users react to what they are shown.", "Mailchimp and n8n automations connect the system to email and other services, so follow-ups run without manual work."],
+                    f: ["Conversational preference gathering with dynamic questionnaires", "Voting workflows on recommendations", "LLM-generated responses through OpenAI", "Response caching for repeated requests", "Mailchimp and n8n automation"]
+                },
+                {
+                    o: "Give US football agencies structured player performance insights by combining data from several sports sources.", d: "Sports analytics", r: "Backend and data pipelines",
+                    a: ["A sports analytics platform for US football agencies. It integrates Sports.io and ESPN data and turns it into structured player performance insights.", "Django and Celery run scheduled workflows that collect the data, including web scraping where an API doesn’t cover it, with Redis and PostgreSQL supporting the pipeline.", "Athletes and agencies sign in through separate entry points, so each audience reaches the tools built for them."],
+                    f: ["Sports.io and ESPN data integrations", "Web scraping where APIs don’t cover the data", "Celery scheduled workflows", "Structured player performance insights", "Separate sign-in paths for athletes and agencies"]
+                }];
+            function fill(k) {
+                var c = cards[k], d = D[k], t = c.querySelector("h3").textContent;
+                $("pt").textContent = $("ph").textContent = t; $("pi").innerHTML = ""; $("pi").appendChild(c.querySelector(".vz").cloneNode(true));
+                $("po").textContent = d.o; $("pa").innerHTML = d.a.map(function (x) { return "<p>" + x + "</p>" }).join("");
+                $("pf").innerHTML = d.f.map(function (x) { return "<li>" + x + "</li>" }).join("");
+                $("ps").innerHTML = c.querySelector(".ch").innerHTML; $("pdm").textContent = d.d; $("pfo").textContent = d.r; document.title = t + " | Kinnaree Ladani"
+            }
+            function route() {
+                var h = location.hash, k = h.indexOf("#p-") == 0 ? S.indexOf(h.slice(3)) : -1;
+                if (k > -1) { fill(k); mn.hidden = true; pd.hidden = false; scrollTo({ top: 0, behavior: "instant" }) }
+                else { var was = !pd.hidden; pd.hidden = true; mn.hidden = false; document.title = T0; if (was) { var t = h.length > 1 && $(h.slice(1)); t ? t.scrollIntoView() : scrollTo({ top: 0, behavior: "instant" }) } }
+            }
+            addEventListener("hashchange", route); route();
+        })();
+    </script>
+</body>
+
+</html>
